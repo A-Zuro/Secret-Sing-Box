@@ -1367,7 +1367,6 @@ cat > "/var/www/${subspath}/${user_key}-TRJ-CLIENT.json" <<EOF
           "drweb",
           "debian",
           "canonical",
-          "python",
           "doi",
           "springer",
           "elsevier",
@@ -1563,7 +1562,6 @@ cat > "/var/www/${subspath}/${user_key}-TRJ-CLIENT.json" <<EOF
           "drweb",
           "debian",
           "canonical",
-          "python",
           "doi",
           "springer",
           "elsevier",
@@ -1715,12 +1713,6 @@ cat > "/var/www/${subspath}/${user_key}-TRJ-CLIENT.json" <<EOF
         "type": "remote",
         "format": "binary",
         "url": "https://${domain}/${rulesetpath}/geosite-canonical.srs"
-      },
-      {
-        "tag": "python",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://${domain}/${rulesetpath}/geosite-python.srs"
       },
       {
         "tag": "doi",

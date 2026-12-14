@@ -130,7 +130,6 @@
           "drweb",
           "debian",
           "canonical",
-          "python",
           "doi",
           "springer",
           "elsevier",
@@ -326,7 +325,6 @@
           "drweb",
           "debian",
           "canonical",
-          "python",
           "doi",
           "springer",
           "elsevier",
@@ -478,12 +476,6 @@
         "type": "remote",
         "format": "binary",
         "url": "https://DOMAIN/RULESETPATH/geosite-canonical.srs"
-      },
-      {
-        "tag": "python",
-        "type": "remote",
-        "format": "binary",
-        "url": "https://DOMAIN/RULESETPATH/geosite-python.srs"
       },
       {
         "tag": "doi",

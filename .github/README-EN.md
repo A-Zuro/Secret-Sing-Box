@@ -31,7 +31,7 @@ Both setup methods make it impossible to detect Sing-Box from the outside, which
 4) Security setup (SSH, UFW and unattended-upgrades) — optional
 5) Multiplexing to optimise connections and to solve TLS in TLS problem
 6) Enable BBR
-7) Cloudflare WARP setup
+7) Cloudflare WARP setup (warp-cli)
 8) Optional setup of proxy chains of two or more servers
 9) An option to setup connection to custom Cloudflare IP on the client
 10) Client Sing-Box configs (v1.14.0+) with routing rules for Russia
