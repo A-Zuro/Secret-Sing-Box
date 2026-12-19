@@ -825,28 +825,12 @@ install_packages() {
     wget -q -O - -T 30 https://pkg.cloudflareclient.com/pubkey.gpg | gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
     gpg --dry-run --quiet --no-keyring --import --import-options import-show /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
     echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ ${os_codename} main" | tee /etc/apt/sources.list.d/cloudflare-client.list
-    #apt-get update -y; apt-get install cloudflare-warp -y
-    downgrade_nasty_warp
+    apt-get update -y; apt-get install cloudflare-mesh -y
 
+    echo ""
     [[ "$variant" != "1" ]] && apt install haproxy -y
     apt autoremove -y; apt autoclean -y
     echo ""
-}
-
-downgrade_nasty_warp() {
-    # Because some WARP releases are buggy...
-    local warp_version="2026.3.846.0" proc_arch="amd64"
-    [[ $(uname -m) == "aarch64" || $(uname -m) == "arm64" ]] && proc_arch="arm64"
-    [[ "$os_codename" == "resolute" ]] && os_codename="noble"
-    echo ""
-    wget -P /tmp -T 150 "https://pkg.cloudflareclient.com/pool/${os_codename}/main/c/cloudflare-warp/cloudflare-warp_${warp_version}_${proc_arch}.deb"
-
-    if [[ $? -eq 0 ]]
-    then
-        apt install "/tmp/cloudflare-warp_${warp_version}_${proc_arch}.deb" -y
-        rm -f "/tmp/cloudflare-warp_${warp_version}_${proc_arch}.deb"
-        apt-mark hold cloudflare-warp
-    fi
 }
 
 create_user() {
