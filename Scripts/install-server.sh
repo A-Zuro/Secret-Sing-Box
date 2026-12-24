@@ -874,7 +874,7 @@ setup_ssh() {
         echo ""
     fi
 
-    grep -q "PasswordAuthentication yes" /etc/ssh/sshd_config.d/50-cloud-init.conf &> /dev/null && rm -f /etc/ssh/sshd_config.d/50-cloud-init.conf
+    find /etc/ssh/sshd_config.d -mindepth 1 -delete
     systemctl restart ssh.service
     systemctl status ssh.service --no-pager -l -n 5
     echo ""
