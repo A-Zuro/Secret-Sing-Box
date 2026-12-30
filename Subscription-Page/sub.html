@@ -8,20 +8,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
         function setLanguageFromHash() {
-            var hash = window.location.hash;
-            if (hash) {
-                var lang = location.hash.substring(1);
-                if (lang !== 'ru' && lang !== 'en') lang = 'en';
+            var lang = window.location.hash.substring(1);
+            if (lang === 'ru' || lang === 'en') {
                 document.documentElement.lang = lang;
             }
         }
 
         function getParameterByName(name) {
-            name = name.replace(/[\[\]]/g, "\\$&");
-            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)");
-            var results = regex.exec(window.location.href);
-            if (!results || !results[2]) return '';
-            return decodeURIComponent(results[2].replace(/\+/g, " "));
+            var params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
         }
 
         function fillNameInput() {
@@ -33,16 +28,16 @@
 
         function openTrojanUrl() {
             var name = document.getElementById(`nameInput-${document.documentElement.lang || 'en'}`).value.trim();
-            var baseUrl = "sing-box://import-remote-profile/?url=https://DOMAIN/SUBSCRIPTION-PATH/";
+            var baseUrl = "sing-box://import-remote-profile?url=https://DOMAIN/SUBSCRIPTION-PATH/";
             var fullUrl = baseUrl + encodeURIComponent(name) + "-TRJ-CLIENT.json";
-            window.open(fullUrl, 'noopener,noreferrer');
+            window.location.href = fullUrl;
         }
 
         function openVlessUrl() {
             var name = document.getElementById(`nameInput-${document.documentElement.lang || 'en'}`).value.trim();
-            var baseUrl = "sing-box://import-remote-profile/?url=https://DOMAIN/SUBSCRIPTION-PATH/";
+            var baseUrl = "sing-box://import-remote-profile?url=https://DOMAIN/SUBSCRIPTION-PATH/";
             var fullUrl = baseUrl + encodeURIComponent(name) + "-VLESS-CLIENT.json";
-            window.open(fullUrl, 'noopener,noreferrer');
+            window.location.href = fullUrl;
         }
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -110,6 +105,7 @@
 
         p {
             font-size: 15px;
+            line-height: 2em;
         }
 
         .button {
@@ -136,6 +132,7 @@
             background-color: rgba(25, 25, 240, 0.25);
             box-shadow: 2px 2px 4px rgba(0, 0, 200, 0.35), inset -2px -2px 4px rgba(0, 0, 200, 0.3);
             border: 1px solid rgb(25, 25, 240);
+            margin-top: 25px;
         }
 
         html[lang="en"] .btn-2 {
@@ -176,6 +173,10 @@
         input:hover {
             background-color: rgba(235, 235, 250, 0.7);
         }
+
+        form {
+            margin-bottom: 15px;
+        }
     </style>
 </head>
 
@@ -206,14 +207,12 @@
             onclick="window.open('https://github.com/hiddify/hiddify-app/releases/latest', '_blank', 'noopener,noreferrer')">Hiddify</button>
         <br><br>
         <h2 style="line-height: 0.75em;">2. Connect to the server</h2>
-        <p style="line-height: 2em;"><i>For graphical clients</i></p>
-        <p>
+        <p><i>For graphical clients</i></p>
         <form onsubmit="return false;">
             <input id="nameInput-en" type="text" placeholder="Enter your username..." autocomplete="off" required><br>
-            <button class="button btn-2" style="margin-top: 25px;" onclick="openTrojanUrl()">Trojan URL</button>
-            <button variant="novless" class="button btn-2" style="margin-top: 25px;" onclick="openVlessUrl()">VLESS URL</button>
+            <button class="button btn-2" onclick="openTrojanUrl()">Trojan URL</button>
+            <button variant="novless" class="button btn-2" onclick="openVlessUrl()">VLESS URL</button>
         </form>
-        </p>
         <br>
     </div>
 
@@ -241,14 +240,12 @@
             onclick="window.open('https://github.com/hiddify/hiddify-app/releases/latest', '_blank', 'noopener,noreferrer')">Hiddify</button>
         <br><br>
         <h2 style="line-height: 0.75em;">2. Подключитесь к серверу</h2>
-        <p style="line-height: 2em;"><i>Для графических клиентов</i></p>
-        <p>
+        <p><i>Для графических клиентов</i></p>
         <form onsubmit="return false;">
             <input id="nameInput-ru" type="text" placeholder="Введите имя пользователя..." autocomplete="off" required><br>
-            <button class="button btn-2" style="margin-top: 25px;" onclick="openTrojanUrl()">Trojan URL</button>
-            <button variant="novless" class="button btn-2" style="margin-top: 25px;" onclick="openVlessUrl()">VLESS URL</button>
+            <button class="button btn-2" onclick="openTrojanUrl()">Trojan URL</button>
+            <button variant="novless" class="button btn-2" onclick="openVlessUrl()">VLESS URL</button>
         </form>
-        </p>
         <br>
     </div>
 </body>
