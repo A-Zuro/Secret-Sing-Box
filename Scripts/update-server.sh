@@ -23,7 +23,7 @@ check_update() {
     cu_message[2_en]="Current version:"
     cu_message[3_en]="New version is available:"
 
-    new_version="1.5.7"
+    new_version="1.5.8"
 
     if [[ "$version" == "$new_version" ]]
     then

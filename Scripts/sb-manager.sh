@@ -133,10 +133,22 @@ show_users() {
     su_message[1_ru]="${textcolor}Количество пользователей:${clear}"
     su_message[1_en]="${textcolor}Number of users:${clear}"
 
-    local user_num=$(ls -A1 "/var/www/${subspath}" | grep -c "\-TRJ-CLIENT.json")
-    echo -e "${su_message[1_$language]} ${user_num}"
-    ls -A1 "/var/www/${subspath}" | grep "\-CLIENT.json" | sed -e "s/-TRJ-CLIENT\.json//g" -e "s/-VLESS-CLIENT\.json//g" | uniq
+    local users_num=$(ls -A1 "/var/www/${subspath}" | grep -c "\-TRJ-CLIENT.json")
+    echo -e "${su_message[1_$language]} ${users_num}"
     echo ""
+    [[ $users_num -eq 0 ]] && return 111
+
+    local users_list=$(ls -A1 "/var/www/${subspath}" | grep "\-CLIENT.json" | sed -e "s/-TRJ-CLIENT\.json//g" -e "s/-VLESS-CLIENT\.json//g" | uniq)
+    local user_num username
+
+    for user_num in $(seq 1 "${users_num}")
+    do
+        username=$(echo "${users_list}" | sed -n "${user_num}p")
+        echo -e "${textcolor}${username}${clear}"
+        echo "https://${domain}/${subspath}/${username}-TRJ-CLIENT.json"
+        [[ ! -f /etc/haproxy/auth.lua ]] && echo "https://${domain}/${subspath}/${username}-VLESS-CLIENT.json"
+        echo ""
+    done
 }
 
 ### OPTION 2 - ADD USERS ###
@@ -1880,7 +1892,7 @@ update_ssb() {
 
     if [[ $update_script =~ '#!/bin/bash' ]]
     then
-        export version="1.5.7" language
+        export version="1.5.8" language
         export -f get_ip templates get_data check_users check_github_template get_pass edit_configs_loop add_rule_sets_loop sync_client_configs_main
         bash <(echo "${update_script}")
         exit 0

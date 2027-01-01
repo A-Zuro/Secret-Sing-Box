@@ -92,10 +92,22 @@ show_proxies() {
     sp_message[1_ru]="${textcolor}Количество прокси:${clear}"
     sp_message[1_en]="${textcolor}Number of proxies:${clear}"
 
-    local proxy_num=$(ls -A1 "${HOME}/sing-box-dir" | grep -c ".sh")
-    echo -e "${sp_message[1_$language]} ${proxy_num}"
-    ls -A1 "${HOME}/sing-box-dir" | grep ".sh" | sed "s/\.sh//g"
+    local proxies_num=$(ls -A1 "${HOME}/sing-box-dir" | grep -c ".sh")
+    echo -e "${sp_message[1_$language]} ${proxies_num}"
     echo ""
+    [[ $proxies_num -eq 0 ]] && return 111
+
+    local proxies_list=$(ls -A1 "${HOME}/sing-box-dir" | grep ".sh" | sed "s/\.sh//g")
+    local proxy_num proxy_name proxy_link
+
+    for proxy_num in $(seq 1 "${proxies_num}")
+    do
+        proxy_name=$(echo "${proxies_list}" | sed -n "${proxy_num}p")
+        proxy_link=$(grep 'link=' "${HOME}/sing-box-dir/${proxy_name}.sh" | cut -d '"' -f 2)
+        echo -e "${textcolor}${proxy_name}${clear}"
+        echo "${proxy_link}"
+        echo ""
+    done
 }
 
 ### OPTION 2 - ADD PROXIES ###
